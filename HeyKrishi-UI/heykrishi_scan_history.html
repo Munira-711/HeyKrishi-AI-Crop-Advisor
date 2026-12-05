@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeyKrishi — Scan History</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#2D4C30',
+        'on-brand-navy': '#FFFFFF',
+        'brand-lime': '#D5ECC7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#2D4C30',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3B623F',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D694E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5ECC7',
+        'light-on-secondary-container': '#1E2E1F',
+        'light-tertiary': '#97344A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B64C62',
+        'light-on-tertiary-container': '#FFF1F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8F3',
+        'light-on-background': '#181D17',
+        'light-surface': '#F7F8F3',
+        'light-surface-dim': '#D8DDD0',
+        'light-surface-bright': '#F7F8F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF3E9',
+        'light-surface-container': '#E8EDE1',
+        'light-surface-container-high': '#E1E7D9',
+        'light-surface-container-highest': '#D8E0CF',
+        'light-on-surface': '#181D17',
+        'light-surface-variant': '#DCE5D4',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#C2CCB8',
+        'light-inverse-surface': '#2C322C',
+        'light-inverse-on-surface': '#EDF2E9',
+        'light-inverse-primary': '#A5D6A7',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#A9D0AB',
+        'dark-on-secondary': '#14371D',
+        'dark-secondary-container': '#2E5134',
+        'dark-on-secondary-container': '#9BC29D',
+        'dark-tertiary': '#FFB2BD',
+        'dark-on-tertiary': '#630A25',
+        'dark-tertiary-container': '#B64C62',
+        'dark-on-tertiary-container': '#FFF1F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1510',
+        'dark-on-background': '#DFE4DB',
+        'dark-surface': '#0F1510',
+        'dark-surface-dim': '#0F1510',
+        'dark-surface-bright': '#353B34',
+        'dark-surface-container-lowest': '#0A0F0A',
+        'dark-surface-container-low': '#181D17',
+        'dark-surface-container': '#1B211B',
+        'dark-surface-container-high': '#262B26',
+        'dark-surface-container-highest': '#313630',
+        'dark-on-surface': '#DFE4DB',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#DFE4DB',
+        'dark-inverse-on-surface': '#2C322C',
+        'dark-inverse-primary': '#006D30',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky App Header (Identical Shell) -->
+    <header class="sticky top-0 z-30 bg-brand-navy text-on-brand-navy px-page-margin py-3 flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-11 h-11 rounded DEFAULT overflow-hidden bg-brand-navy shrink-0 flex items-center justify-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwzfjjgadz_E7uITN7t7av5DfSTtm8x8CjQxeL2PWMqriZXjP1Ub0ii_cWJlGvIPQwgXCK11U8iGWctXy1VLochP3qc_8RltWM1i1mmkQeDGmkSZL4nw5sNegcc1vkCB-3iWKNB7wGPudBeq8a84iStwTMaqaJuxFx6bOea_Yh2ZnsBIFy9RrWE2Mx6bUV1lsD_U79zcF8ShHSlBxJGcRht3wHiE9tRVZuxiV__gOoUFe68yUwLi5iVlVf6Fbc" alt="HeyKrishi farmer hat and sprout logo" class="w-full h-full object-cover">
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-lg text-on-brand-navy leading-tight" data-design-text-token="title-lg">HeyKrishi</h1>
+          <p class="font-label text-label-md text-brand-lime truncate" data-design-text-token="label-md">Munshiganj • Plot A &amp; B</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button type="button" id="bangla-voice-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-surface-container-highest text-light-on-surface font-label text-label-md hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" aria-label="Listen to scan history summary in Bangla">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">volume_up</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">বাংলা</span>
+        </button>
+
+        <!-- COMPONENT: button-icon (Notifications) -->
+        <div class="relative">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="notif-toggle-btn" aria-label="Notifications, 3 unread alerts" aria-expanded="false" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </button>
+          <!-- COMPONENT: badge-numeric -->
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Collapsible Notifications Panel -->
+    <section id="notifications-drawer" aria-label="Recent notifications" class="hidden bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Notifications (3)</h2>
+        <button type="button" id="close-notif-btn" class="font-label text-label-md text-light-primary">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm rounded DEFAULT bg-warning-container text-on-warning-container flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">thunderstorm</span>
+          <div class="min-w-0">
+            <p class="font-label text-label-md" data-design-text-token="label-md">Rain Alert • Today 5:00 PM</p>
+            <p class="font-body text-body-md" data-design-text-token="body-md">Hold fungicide spray on Plot B until tomorrow 7:00 AM.</p>
+          </div>
+        </div>
+        <div class="p-gutter-sm rounded DEFAULT bg-light-secondary-container text-light-on-secondary-container flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+          <div class="min-w-0">
+            <p class="font-label text-label-md" data-design-text-token="label-md">Agronomist Confirmed • 1 hr ago</p>
+            <p class="font-body text-body-md" data-design-text-token="body-md">Dr. Rahman verified your Potato Late Blight IPM plan.</p>
+          </div>
+        </div>
+        <div class="p-gutter-sm rounded DEFAULT bg-light-surface-container text-light-on-surface flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">humidity_high</span>
+          <div class="min-w-0">
+            <p class="font-label text-label-md" data-design-text-token="label-md">Early Blight Watch • 3 hrs ago</p>
+            <p class="font-body text-body-md" data-design-text-token="body-md">Morning humidity above 84%. Inspect lower potato leaves.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main History Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-24 flex flex-col gap-section">
+
+      <!-- 1. Page Title, Summary Metrics & Filter Chips -->
+      <section aria-labelledby="history-page-title" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="history-page-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Scan History
+          </h2>
+          <span class="font-label text-label-md text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-md">
+            4 Scans
+          </span>
+        </div>
+
+        <!-- Season Summary Strip -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-col gap-0.5">
+            <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">4</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total Scans</span>
+          </div>
+          <div class="rounded-md bg-success-container p-gutter-sm flex flex-col gap-0.5">
+            <span class="font-headline text-headline-md text-on-success-container tabular-nums" data-design-text-token="headline-md">2</span>
+            <span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Resolved</span>
+          </div>
+          <div class="rounded-md bg-warning-container p-gutter-sm flex flex-col gap-0.5">
+            <span class="font-headline text-headline-md text-on-warning-container tabular-nums" data-design-text-token="headline-md">2</span>
+            <span class="font-label text-label-sm text-on-warning-container" data-design-text-token="label-sm">Needs Action</span>
+          </div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto" role="group" aria-label="Filter scan history">
+          <button type="button" data-filter="all" aria-pressed="true" class="history-filter px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">All</span>
+          </button>
+          <button type="button" data-filter="Plot A" aria-pressed="false" class="history-filter px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md shrink-0 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Plot A</span>
+          </button>
+          <button type="button" data-filter="Plot B" aria-pressed="false" class="history-filter px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md shrink-0 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Plot B</span>
+          </button>
+          <button type="button" data-filter="action" aria-pressed="false" class="history-filter px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md shrink-0 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Needs Action</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Chronological Disease & Solution Log -->
+      <section aria-label="Identified diseases and solutions" class="flex flex-col gap-gutter-sm">
+
+        <!-- Entry 1: Potato Late Blight -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-plot="Plot B" data-action="true" class="history-card w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-start gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6vflwLwqDZouy53mdCaaIYRi5F5AmrVe6RPr-w6ICpSngW5edsfHSMnXxnkuVBc8hQpyRRVGsDeh_qDBjBYzIhJ7W0wCkhhIkfA45MTnPtwVNJynihYnJwCSBsnlA-m-TRV9D6h80q_F45tyWSiz22zdQT_pwwOlbEIlAup_CNTnAeZbb9fsrukGp0OQNUNeZPGFmjm5JJdYXANTdSmlXVAp5_K_IHBw_tAMpr8y0grTD0Guk-_y8LEWg" alt="Potato leaf with late blight spots" class="w-16 h-16 rounded DEFAULT object-cover shrink-0 border border-light-outline-variant">
+            <div class="flex-1 min-w-0 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <h3 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Potato Late Blight</h3>
+                <!-- COMPONENT: badge-status-warning -->
+                <span data-component-id="badge-status-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md shrink-0">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">rainy</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Wait to Spray</span>
+                </span>
+              </div>
+              <p class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">
+                Plot B • Today, 7:10 AM
+              </p>
+            </div>
+          </header>
+
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            <strong class="text-light-on-surface">Solution:</strong> Remove spotted lower leaves first. Apply copper fungicide tomorrow at 7:00 AM after rain clears.
+          </p>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+            <button type="button" class="inline-flex items-center gap-1 text-light-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Listen in Bangla</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1 text-light-on-surface font-label text-label-lg">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">View Remedy</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Entry 2: Agronomist Review Pending -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-plot="Plot B" data-action="true" class="history-card w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-start gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCfKxdpRyRATQ5wt0Oqk8w1J43HbD63LupjpRdTMWLJ7MDM-fJHrRGhjPc695-ZiCsGcW1VrnO5YE9X-cPzojuqjCu15tOFxatCfTE9LpkutyWNINYlXbzEtahVbb4TTyhdJ0EIPhNVEDQ5X4ojoXSqgXx24SlYRZ0EzVrN2MWYGHdyJHJ3Liui3LBvtH13i6z1oGcomniTLkyI8Qtd066zjj6-XUYqTruCsI33PQ_rbfrYF-SMQJgDpEJb" alt="Potato leaf sent for agronomist review" class="w-16 h-16 rounded DEFAULT object-cover shrink-0 border border-light-outline-variant">
+            <div class="flex-1 min-w-0 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <h3 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Potato Early Blight</h3>
+                <span data-component-id="badge-status-info" data-component-type="badge" data-component-variant="info" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shrink-0">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Expert Review</span>
+                </span>
+              </div>
+              <p class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">
+                Plot B • Yesterday, 4:30 PM
+              </p>
+            </div>
+          </header>
+
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            <strong class="text-light-on-surface">Status:</strong> Low-confidence scan routed to Dr. Rahman for exact IPM dosage confirmation.
+          </p>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+            <button type="button" class="inline-flex items-center gap-1 text-light-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Listen in Bangla</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1 text-light-on-surface font-label text-label-lg">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Check Status</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Entry 3: Rice Leaf Blast -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-plot="Plot A" data-action="false" class="history-card w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-start gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPzB2iTomp478KA5Jzxvt9oyJ_AbBiuGiTj5lZ3kWADGZYVMAhe-18ndGlnDX7Ra4FWT4mTdLCSwDlXnHHOiePpDNtmruCAjSYN8E79Cci92LvZKzS3qq8XWzxSw40W-uPeQ1kGQDcyq2GZH4xxZQOIZCJjCkRgw3FhHSNgqLes6hT2HM1QFMhzdYvLtPY6iebasL20o4zaqLeurRPJFYKZvKFasgKvZGdx1ZsI5328ALlGkj6oHFljA" alt="Rice leaf with blast lesions" class="w-16 h-16 rounded DEFAULT object-cover shrink-0 border border-light-outline-variant">
+            <div class="flex-1 min-w-0 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <h3 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Rice Leaf Blast</h3>
+                <!-- COMPONENT: badge-status-success -->
+                <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">IPM Applied</span>
+                </span>
+              </div>
+              <p class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">
+                Plot A • 2 days ago
+              </p>
+            </div>
+          </header>
+
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            <strong class="text-light-on-surface">Solution:</strong> Neem oil (3 ml/L) sprayed during dry window. Hold extra nitrogen fertilizer this week.
+          </p>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+            <button type="button" class="inline-flex items-center gap-1 text-light-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Listen in Bangla</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1 text-light-on-surface font-label text-label-lg">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">View Remedy</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Entry 4: Healthy Potato Check -->
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-plot="Plot A" data-action="false" class="history-card w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq4mhgtu_BarpboNVfdjcdxlkNganibnVzbCJ2JNsysX1SMJ9ZDdqdE5rw9DSicwhqFrvAhpIfuDpjj_t1f47eUXojRQ3K9fur5rGwt-A6B4cDkAZMLQtJEx6T7ghJALwRnlmrzjul0p2xREJbPqYEf7gZ9AdHwb-u1MOVaHjkfBzLp0FYAsxGuW4k-2IPz6W_jkAANkx-IllI_nsX3ASskX7XWjQrHVDD9sQpaL-gHaMDetc9469G6qLtG98" alt="Healthy green potato leaf" class="w-16 h-16 rounded DEFAULT object-cover shrink-0 border border-light-outline-variant">
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h3 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Potato Leaf Check</h3>
+              <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Healthy</span>
+              </span>
+            </div>
+            <p class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">
+              Plot A • 5 days ago
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              No blight detected. Continue routine checks.
+            </p>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (Identical Shell, History Tab Active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-2">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#home" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded DEFAULT text-light-on-surface-variant hover:text-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">home</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#scan" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded DEFAULT text-light-on-surface-variant hover:text-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">photo_camera</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Scan</span>
+          </a>
+        </li>
+        <li>
+          <a href="#chat" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded DEFAULT text-light-on-surface-variant hover:text-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">smart_toy</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Chat</span>
+          </a>
+        </li>
+        <li>
+          <a href="#weather" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded DEFAULT text-light-on-surface-variant hover:text-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">partly_cloudy_day</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Weather</span>
+          </a>
+        </li>
+        <li>
+          <a href="#history" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded DEFAULT text-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">history</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">History</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var notifBtn = document.getElementById('notif-toggle-btn');
+      var notifDrawer = document.getElementById('notifications-drawer');
+      var closeNotifBtn = document.getElementById('close-notif-btn');
+      var filters = document.querySelectorAll('.history-filter');
+      var cards = document.querySelectorAll('.history-card');
+
+      if (notifBtn && notifDrawer) {
+        notifBtn.addEventListener('click', function () {
+          var isHidden = notifDrawer.classList.contains('hidden');
+          notifDrawer.classList.toggle('hidden', !isHidden);
+          notifDrawer.classList.toggle('flex', isHidden);
+          notifBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      if (closeNotifBtn && notifDrawer && notifBtn) {
+        closeNotifBtn.addEventListener('click', function () {
+          notifDrawer.classList.add('hidden');
+          notifDrawer.classList.remove('flex');
+          notifBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      filters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          filters.forEach(function (f) {
+            f.setAttribute('aria-pressed', 'false');
+            f.className = 'history-filter px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md shrink-0 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'history-filter px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change';
+
+          cards.forEach(function (card) {
+            var plot = card.getAttribute('data-plot');
+            var needsAction = card.getAttribute('data-action') === 'true';
+            var show = filter === 'all' || (filter === 'action' && needsAction) || plot === filter;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
